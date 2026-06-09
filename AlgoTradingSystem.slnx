@@ -1,2 +1,11 @@
 <Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/MarketDataGateway.Benchmarks/MarketDataGateway.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MarketDataGateway/MarketDataGateway.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MarketDataGateway.Tests/MarketDataGateway.Tests.csproj" />
+  </Folder>
 </Solution>
