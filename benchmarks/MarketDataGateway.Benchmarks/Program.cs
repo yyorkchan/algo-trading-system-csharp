@@ -1,5 +1,6 @@
 ﻿using System.Buffers.Binary;
 using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Running;
 using MarketDataGateway;
 
@@ -8,8 +9,8 @@ namespace MarketDataGateway.Benchmarks;
 [MemoryDiagnoser]
 public class ParserBenchmarks
 {
-    private byte[] _validBuffer;
-    private byte[] _shortBuffer;
+    private byte[] _validBuffer = null!;
+    private byte[] _shortBuffer = null!;
 
     [GlobalSetup]
     public void Setup()
@@ -42,6 +43,10 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        BenchmarkRunner.Run<ParserBenchmarks>();
+        var config = DefaultConfig.Instance.WithArtifactsPath(
+            Path.Combine(AppContext.BaseDirectory, "BenchmarkDotNet.Artifacts")
+        );
+
+        BenchmarkRunner.Run<ParserBenchmarks>(config);
     }
 }
